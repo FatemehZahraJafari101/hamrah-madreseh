@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f7f2">
+  <title>همراه مدرسه | حضور و غیاب</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-mark">م</div>
+        <div><strong>همراه مدرسه</strong><small>ابزار ساده مدیریت کلاس</small></div>
+      </div>
+      <nav aria-label="ناوبری اصلی">
+        <a class="nav-link active" href="#dashboard"><span>▦</span> نمای کلی</a>
+        <a class="nav-link" href="#attendance"><span>✓</span> حضور و غیاب</a>
+        <a class="nav-link" href="#students"><span>♙</span> دانش‌آموزان</a>
+      </nav>
+      <div class="sidebar-note">
+        <span class="note-icon">✦</span>
+        <strong>یک کلاس، یک نگاه</strong>
+        <p>وضعیت کلاس را ساده و سریع ثبت و پیگیری کنید.</p>
+      </div>
+      <div class="sidebar-footer">نسخه نمایشی · قابل اجرا در مرورگر</div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">پنل مدیریت کلاس</p>
+          <h1>سلام، روزت بخیر!</h1>
+          <p class="subheading">وضعیت کلاس را برای امروز بررسی کن.</p>
+        </div>
+        <div class="topbar-date" id="todayLabel">امروز</div>
+      </header>
+
+      <section id="dashboard" class="stats-grid" aria-label="آمار کلاس">
+        <article class="stat-card">
+          <div class="stat-icon students-icon">♙</div>
+          <div><span>کل دانش‌آموزان</span><strong id="totalCount">۰</strong></div>
+        </article>
+        <article class="stat-card">
+          <div class="stat-icon present-icon">✓</div>
+          <div><span>حاضر</span><strong id="presentCount">۰</strong></div>
+        </article>
+        <article class="stat-card">
+          <div class="stat-icon absent-icon">−</div>
+          <div><span>غایب</span><strong id="absentCount">۰</strong></div>
+        </article>
+        <article class="stat-card">
+          <div class="stat-icon pending-icon">◷</div>
+          <div><span>ثبت‌نشده</span><strong id="pendingCount">۰</strong></div></div>
+        </article>
+      </section>
+
+      <section class="content-grid">
+        <section class="panel attendance-panel" id="attendance">
+          <div class="panel-heading">
+            <div>
+              <p class="eyebrow">ثبت روزانه</p>
+              <h2>حضور و غیاب کلاس</h2>
+            </div>
+            <label class="date-field">تاریخ
+              <input id="attendanceDate" type="date">
+            </label>
+          </div>
+          <div class="toolbar">
+            <div class="search-wrap"><span>⌕</span><input id="searchInput" type="search" placeholder="جست‌وجوی نام دانش‌آموز..." aria-label="جست‌وجوی دانش‌آموز"></div>
+            <div class="quick-actions">
+              <button class="button button-light" id="allPresentBtn" type="button">همه حاضر</button>
+              <button class="button button-light" id="clearBtn" type="button">پاک‌کردن وضعیت</button>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>دانش‌آموز</th><th>وضعیت امروز</th></tr></thead>
+              <tbody id="studentRows"></tbody>
+            </table>
+            <div id="emptyState" class="empty-state" hidden>دانش‌آموزی با این نام پیدا نشد.</div>
+          </div>
+          <div class="panel-foot">
+            <span id="saveMessage">تغییرات به‌صورت خودکار در همین مرورگر ذخیره می‌شوند.</span>
+            <button class="button button-primary" id="saveBtn" type="button">ذخیره وضعیت امروز</button>
+          </div>
+        </section>
+
+        <aside class="right-column">
+          <section class="panel add-panel" id="students">
+            <p class="eyebrow">مدیریت فهرست</p>
+            <h2>افزودن دانش‌آموز</h2>
+            <form id="addStudentForm">
+              <label for="studentName">نام و نام خانوادگی</label>
+              <input id="studentName" type="text" maxlength="50" placeholder="مثلاً نگار احمدی" required>
+              <button class="button button-primary full-width" type="submit">＋ افزودن به کلاس</button>
+            </form>
+            <p class="hint">برای حذف هر دانش‌آموز از دکمه × کنار نام او استفاده کن.</p>
+          </section>
+
+          <section class="panel tip-panel">
+            <div class="tip-symbol">✦</div>
+            <p class="eyebrow">یادآوری</p>
+            <h2>اطلاعاتت محفوظ بماند</h2>
+            <p>این نسخه اطلاعات را فقط در حافظه مرورگر همین دستگاه نگه می‌دارد. برای اطلاعات واقعی دانش‌آموزان، از نسخه دارای ورود امن و پایگاه داده استفاده کن.</p>
+          </section>
+        </aside>
+      </section>
+      <footer class="page-footer">همراه مدرسه <span>·</span> نمونه‌کار طراحی و توسعه وب</footer>
+    </main>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
